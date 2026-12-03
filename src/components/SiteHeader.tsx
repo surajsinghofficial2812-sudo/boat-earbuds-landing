@@ -1,4 +1,4 @@
-import { BOAT_TWS_COLLECTION, VERIFIED_ON_ISO, VERIFIED_ON_SHORT } from "@/lib/site";
+import { BOAT_TWS_COLLECTION } from "@/lib/site";
 import { container } from "@/lib/ui";
 
 const NAV = [
@@ -17,14 +17,6 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-
-      <div className="bg-ink text-muted-dark">
-        <p className={`${container} label py-2 text-center text-[0.6875rem] normal-case tracking-[0.02em] sm:text-xs`}>
-          Student concept for a university SEO &amp; SEM assignment · Not an official boAt page ·
-          Prices checked on boat-lifestyle.com,{" "}
-          <time dateTime={VERIFIED_ON_ISO}>{VERIFIED_ON_SHORT}</time>
-        </p>
-      </div>
 
       <header className="site-header sticky top-0 z-40">
         <div className={`${container} flex h-16 items-center justify-between gap-6`}>

@@ -1,3 +1,4 @@
+import { QUICK_ANSWER } from "@/data/content";
 import { products, tiers } from "@/data/products";
 import { container } from "@/lib/ui";
 import { PairFinder } from "@/components/PairFinder";
@@ -12,10 +13,11 @@ export function BudgetTiers() {
           <h2 id="picks-title" className="display text-[clamp(2.75rem,7vw,5.5rem)] lg:col-span-7">
             Best boAt earbuds by budget
           </h2>
-          <p className="prose-measure text-[1.1rem] leading-relaxed text-ink/80 lg:col-span-5 lg:pb-2">
-            Six true wireless earbuds from boAt&apos;s current range, grouped by what you plan to spend.
-            Every price and spec comes from the product&apos;s own page on boat-lifestyle.com.
-          </p>
+          {/* The quotable 40–60-word answer: first text under the first H2. */}
+          <div className="border-l-[3px] border-red pl-5 lg:col-span-5 lg:pb-2">
+            <p className="label text-red-text">The short answer</p>
+            <p className="mt-2.5 text-[1.08rem] leading-[1.6] text-ink">{QUICK_ANSWER}</p>
+          </div>
         </div>
 
         <PairFinder />

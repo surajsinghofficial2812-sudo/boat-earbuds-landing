@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — "Price-tag editorial"
+   Warm retail paper for product photography, deep ink for comparison,
+   boAt red reserved for prices and calls to action.
+   Contrast (WCAG): muted on paper 6.0:1 · red-text on paper 5.3:1 ·
+   white on red 4.6:1 · muted-dark on ink 7.8:1 · red-bright on ink 6.3:1
+   ------------------------------------------------------------------ */
+@theme {
+  --color-paper: #f2f0ea;
+  --color-paper-2: #e8e4da;
+  --color-card: #ffffff;
+  --color-ink: #0e0e0f;
+  --color-ink-2: #18181a;
+  --color-ink-3: #232326;
+  --color-muted: #5e5a52;
+  --color-muted-dark: #a8a39a;
+  --color-line: #d8d3c7;
+  --color-line-dark: #2f2f34;
+  --color-red: #e3241b;
+  --color-red-deep: #b5170f;
+  --color-red-text: #c21e15;
+  --color-red-bright: #ff5a4e;
+
+  --font-sans: var(--font-rupee-sans), var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-rupee-mono), var(--font-plex-mono), ui-monospace, "Cascadia Mono", monospace;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Clears the sticky header: two rows on mobile, one from md up. */
+    scroll-padding-top: 8rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  @media (min-width: 48rem) {
+    html {
+      scroll-padding-top: 5.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: var(--color-red);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-red);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-ink :focus-visible {
+    outline-color: var(--color-red-bright);
+  }
+}
+
+/* ---------- Type roles ---------- */
+@utility display {
+  font-weight: 800;
+  font-stretch: 72%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility headline {
+  font-weight: 750;
+  font-stretch: 80%;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+@utility numeral {
+  font-weight: 800;
+  font-stretch: 68%;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+}
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility prose-measure {
+  max-width: 64ch;
+}
+
+/* ---------- Buttons ---------- */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: 1rem;
+  line-height: 1.1;
+  text-decoration: none;
+  transition:
+    background-color 200ms var(--ease-out-quart),
+    color 200ms var(--ease-out-quart),
+    border-color 200ms var(--ease-out-quart),
+    transform 200ms var(--ease-out-quart);
+  -webkit-tap-highlight-color: transparent;
+  &:active {
+    transform: translateY(1px) scale(0.99);
+  }
+}
+@utility btn-red {
+  background: var(--color-red);
+  color: #fff;
+  &:hover {
+    background: var(--color-red-deep);
+  }
+}
+@utility btn-ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  &:hover {
+    background: var(--color-ink-3);
+  }
+}
+@utility btn-ghost {
+  border: 1.5px solid currentColor;
+  &:hover {
+    background: color-mix(in oklab, currentColor 8%, transparent);
+  }
+}
+
+/* Arrow nudge on hover for any element with .arrow inside */
+.arrow {
+  transition: transform 220ms var(--ease-out-quart);
+}
+a:hover .arrow,
+button:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- Header: hairline appears once the page scrolls ---------- */
+@keyframes header-settle {
+  to {
+    border-bottom-color: var(--color-line);
+    background-color: color-mix(in oklab, var(--color-paper) 94%, transparent);
+  }
+}
+.site-header {
+  border-bottom: 1px solid transparent;
+}
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-settle linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 120px;
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .site-header {
+    border-bottom-color: var(--color-line);
+    background-color: color-mix(in oklab, var(--color-paper) 94%, transparent);
+  }
+}
+
+/* ---------- Hero entrance (load) ---------- */
+/* Transform-only: hero text is painted from the first frame, so it never
+   delays Largest Contentful Paint or disappears if animations are paused. */
+@keyframes rise {
+  from {
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-2.5deg);
+  }
+}
+/* Transform-only, so the hero product photo (the LCP image) is never hidden. */
+@keyframes panel-in {
+  from {
+    transform: translate3d(0, 36px, 0) scale(0.97);
+  }
+  to {
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 800ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+}
+.panel-in {
+  animation: panel-in 1000ms var(--ease-out-expo) both 120ms;
+}
+.float {
+  animation: float 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ---------- Scroll reveals (compositor-only, no JS) ---------- */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@supports (animation-timeline: view()) {
+  [data-reveal] {
+    animation: reveal linear both;
+    animation-timeline: view();
+    /* Fixed distance, so tall blocks finish revealing as quickly as short ones. */
+    animation-range: entry 0% entry 180px;
+  }
+  .bar-fill {
+    animation: grow-x linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 35%;
+  }
+}
+.bar-fill {
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .panel-in,
+  .float,
+  [data-reveal],
+  .bar-fill,
+  .site-header {
+    animation: none !important;
+  }
+  .site-header {
+    border-bottom-color: var(--color-line);
+    background-color: color-mix(in oklab, var(--color-paper) 94%, transparent);
+  }
+}
+
+/* ---------- FAQ accordion (native <details>, animated where supported) ---------- */
+.faq details {
+  interpolate-size: allow-keywords;
+}
+.faq details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 360ms var(--ease-out-quart),
+    content-visibility 360ms allow-discrete;
+}
+.faq details[open]::details-content {
+  block-size: auto;
+}
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq .plus {
+  transition: transform 300ms var(--ease-out-quart);
+}
+.faq details[open] .plus {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq details::details-content {
+    transition: none;
+  }
+}
+
+/* ---------- Horizontal scrollers ---------- */
+.scroll-x {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Comparison table ---------- */
+.compare th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
